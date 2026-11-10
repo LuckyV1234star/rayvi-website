@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLocale } from "@/components/GalleryShell";
 
 export function SiteHeader() {
@@ -9,6 +10,7 @@ export function SiteHeader() {
     { href: "/#chat", label: t.nav.chat },
     { href: "/#calendar", label: t.nav.calendar },
     { href: "/#expenses", label: t.nav.expenses },
+    { href: "/pricing", label: t.nav.pricing },
   ];
 
   return (
@@ -20,9 +22,9 @@ export function SiteHeader() {
         {t.skip}
       </a>
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3">
-        <a href="/" className="mr-auto font-medium tracking-tight text-on-surface">
+        <Link href="/" className="mr-auto font-medium tracking-tight text-on-surface">
           Rayvi
-        </a>
+        </Link>
         <nav aria-label={t.onThisPage} className="flex flex-wrap gap-1">
           {links.map((link) => (
             <a

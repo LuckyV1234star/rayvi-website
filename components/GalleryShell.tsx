@@ -49,8 +49,10 @@ export function GalleryShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = window.localStorage.getItem("rayvi-locale");
-    if (saved === "en" || saved === "zh-Hant") setLocale(saved);
-    setLocaleReady(true);
+    queueMicrotask(() => {
+      if (saved === "en" || saved === "zh-Hant") setLocale(saved);
+      setLocaleReady(true);
+    });
   }, []);
 
   useEffect(() => {

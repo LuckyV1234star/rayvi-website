@@ -17,6 +17,9 @@ export function Footer() {
           <a href="https://rayvi.net" className="text-on-surface/75 hover:text-on-surface">
             rayvi.net
           </a>
+          <Link href="/pricing" className="text-on-surface/75 hover:text-on-surface">
+            {t.nav.pricing}
+          </Link>
           <Link href="/privacy" className="text-on-surface/75 hover:text-on-surface">
             {pages.privacy.title}
           </Link>
@@ -26,9 +29,9 @@ export function Footer() {
           <Link href="/terms" className="text-on-surface/75 hover:text-on-surface">
             {pages.terms.title}
           </Link>
-          <a href="/#persona" className="text-on-surface underline decoration-(--demo-accent)/70 underline-offset-4">
+          <Link href="/#persona" className="text-on-surface underline decoration-(--demo-accent)/70 underline-offset-4">
             {t.hero.ctaSecondary}
-          </a>
+          </Link>
           <EarlyAccessForm source="footer" />
         </div>
       </div>

@@ -1,0 +1,51 @@
+import { PUBLIC_API_BASE } from "@/lib/site";
+
+export type BillingStatus = {
+  plan_tier: string;
+  trial_active: boolean;
+  trial_ends_at: string | null;
+  stripe_active: boolean;
+  status: string | null;
+  product_id: string | null;
+  current_period_end: string | null;
+  cancel_at_period_end: boolean;
+  can_subscribe: boolean;
+  can_manage: boolean;
+};
+
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+  ) {
+    super(code || String(status));
+  }
+}
+
+async function errorCode(response: Response): Promise<string> {
+  try {
+    const body = (await response.json()) as { detail?: { code?: string } | string };
+    if (body.detail && typeof body.detail === "object" && body.detail.code) {
+      return body.detail.code;
+    }
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+export async function apiFetch<T>(
+  path: string,
+  options: { method?: string; token?: string; body?: unknown } = {},
+): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (options.body !== undefined) headers["Content-Type"] = "application/json";
+  if (options.token) headers.Authorization = `Bearer ${options.token}`;
+  const response = await fetch(`${PUBLIC_API_BASE}${path}`, {
+    method: options.method || "GET",
+    headers,
+    body: options.body === undefined ? undefined : JSON.stringify(options.body),
+  });
+  if (!response.ok) throw new ApiError(response.status, await errorCode(response));
+  return (await response.json()) as T;
+}

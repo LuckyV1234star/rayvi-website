@@ -300,14 +300,19 @@ function PieChart({
 }) {
   const { t } = useLocale();
   const total = month.categories.reduce((sum, item) => sum + item.amount, 0);
-  let cursor = 0;
   const colors = ["var(--demo-accent)", "var(--demo-secondary)", "#7F8EC7", "#C5C6D0"];
+  const slices = month.categories.reduce<
+    { name: string; start: number; end: number }[]
+  >((acc, item) => {
+    const used = acc.length === 0 ? 0 : acc[acc.length - 1].end;
+    const start = used;
+    const end = total === 0 ? used : used + item.amount / total;
+    return [...acc, { name: item.name, start, end }];
+  }, []);
   return (
     <svg viewBox="0 0 120 120" className="mx-auto h-full" role="img" aria-label={t.expenses.byTypeChart}>
-      {month.categories.map((item, index) => {
-        const start = cursor / total;
-        cursor += item.amount;
-        const end = cursor / total;
+      {slices.map((item, index) => {
+        const { start, end } = item;
         const on = category === item.name;
         return (
           <path
