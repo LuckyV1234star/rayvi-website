@@ -8,9 +8,9 @@ import { clearAccessToken, readAccessToken, writeAccessToken } from "@/lib/sessi
 import { PUBLIC_API_BASE } from "@/lib/site";
 
 const PLANS = [
-  { id: "38", price: "38", tokens: "5,000,000", characters: "one" as const },
-  { id: "48", price: "48", tokens: "10,000,000", characters: "three" as const },
-  { id: "68", price: "68", tokens: "20,000,000", characters: "unlimited" as const },
+  { id: "38", price: "38", allowance: "1x", characters: "one" as const },
+  { id: "48", price: "48", allowance: "2x", characters: "three" as const },
+  { id: "68", price: "68", allowance: "4x", characters: "unlimited" as const },
 ];
 
 type Mode = "login" | "register" | "verify";
@@ -313,7 +313,7 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
               <h2 className="text-2xl font-medium">{t.pricing.perMonth.replace("{price}", plan.price)}</h2>
               <p className="text-sm text-(--demo-secondary)">{t.pricing.firstMonth}</p>
               <ul className="space-y-2 text-sm text-on-surface/85">
-                <li>{t.pricing.tokens.replace("{count}", plan.tokens)}</li>
+                <li>{t.pricing.allowance.replace("{allowance}", plan.allowance)}</li>
                 <li>{characters}</li>
                 {plan.id === "68" ? <li>{t.pricing.extraArt}</li> : null}
               </ul>
