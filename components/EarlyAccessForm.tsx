@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { useLocale } from "@/components/GalleryShell";
 import { PUBLIC_API_BASE } from "@/lib/site";
 
-type Source = "hero" | "footer";
+type Source = "hero" | "footer" | "pricing";
 type Status = "idle" | "pending" | "ok" | "invalid" | "error";
 
 function looksLikeEmail(value: string): boolean {

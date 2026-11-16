@@ -5,8 +5,8 @@ import { PricingPanel } from "@/components/PricingPanel";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Payment — Rayvi",
-  description: "Rayvi checks the subscription after Stripe Checkout.",
+  title: "Pricing — Rayvi",
+  description: "Monthly Rayvi plans. The first month is 30% off.",
 };
 
 export default function PricingSuccessPage() {

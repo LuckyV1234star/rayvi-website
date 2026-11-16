@@ -7,6 +7,7 @@ const en = {
   skip: "Skip to content",
   onThisPage: "On this page",
   nav: {
+    features: "Features",
     chat: "Chat",
     calendar: "Calendar",
     expenses: "Expenses",
@@ -18,7 +19,7 @@ const en = {
     kicker: "Fully customizable",
     title: "A personal secretary you fully design",
     lede: "Tone, look, and habits are yours; calendar and expenses stay with you.",
-    ctaPrimary: "Register",
+    ctaPrimary: "Join the waitlist",
     ctaSecondary: "See Persona",
     emailPlaceholder: "Email address",
     signupSuccess: "Got it — we'll email you soon.",
@@ -40,7 +41,7 @@ const en = {
     },
     persona: {
       title: "Persona",
-      lede: "Not a locked character. Pick a set, then her moods and emotes are the art you can change.",
+      lede: "Idle stays fixed. You can customize 15 moods and 20 expressions.",
     },
   },
   shell: {
@@ -175,7 +176,7 @@ const en = {
     character: "CHARACTER",
     customBlurb: "Custom starts empty. Add only the images you want; unset slots stay blank.",
     artSlots: "ART SLOTS",
-    slotsUploaded: "{count}/16 uploaded",
+    slotsUploaded: "{count} uploaded",
     groupSet: "{count}/{total} set",
     filesNote: "Persona files live in the app.",
     packs: {
@@ -212,7 +213,10 @@ const en = {
   pricing: {
     kicker: "Monthly plans",
     title: "Choose a plan",
-    lede: "Pay on the website. The first month is 30% off.",
+    lede: "The first month is 30% off.",
+    planPlus: "Rayvi Plus",
+    planPro: "Rayvi Pro",
+    planUltra: "Rayvi Ultra",
     perMonth: "HK${price} / month",
     firstMonth: "First month 30% off",
     allowance: "{allowance} weekly chat allowance",
@@ -251,6 +255,7 @@ const zhHant = {
   skip: "跳至內容",
   onThisPage: "本頁導覽",
   nav: {
+    features: "介紹",
     chat: "對話",
     calendar: "日曆",
     expenses: "支出",
@@ -262,7 +267,7 @@ const zhHant = {
     kicker: "角色由你決定",
     title: "完全自訂角色的個人秘書",
     lede: "語氣、外貌與習慣由你決定；行程與開支隨你掌握。",
-    ctaPrimary: "登記",
+    ctaPrimary: "登記等候名單",
     ctaSecondary: "看 Persona",
     emailPlaceholder: "電郵地址",
     signupSuccess: "收到了，我們會盡快電郵聯絡你。",
@@ -284,7 +289,7 @@ const zhHant = {
     },
     persona: {
       title: "人格",
-      lede: "不是鎖死一個角色。選擇一套後，心情與表情皆可換成自己的圖片。",
+      lede: "空閒固定，另可自訂 15 種心情、20 個表情",
     },
   },
   shell: {
@@ -418,7 +423,7 @@ const zhHant = {
     character: "角色",
     customBlurb: "自訂角色一開始是空的。只加入你想用的圖片，未設定的欄位保持空白。",
     artSlots: "圖片欄位",
-    slotsUploaded: "已上載 {count}/16",
+    slotsUploaded: "已上載 {count}",
     groupSet: "已設定 {count}/{total}",
     filesNote: "人格檔案在 App 裡。",
     packs: {
@@ -455,7 +460,10 @@ const zhHant = {
   pricing: {
     kicker: "月費方案",
     title: "選擇方案",
-    lede: "在網站完成付款。首月可享 30% 折扣。",
+    lede: "首月可享 30% 折扣。",
+    planPlus: "Rayvi Plus",
+    planPro: "Rayvi Pro",
+    planUltra: "Rayvi Ultra",
     perMonth: "每月 HK${price}",
     firstMonth: "首月可享 30% 折扣",
     allowance: "每週聊天額度 {allowance}",

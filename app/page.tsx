@@ -15,6 +15,7 @@ export default function Home() {
         <SiteHeader />
         <main id="content">
           <Hero />
+          <div id="features">
           <Exhibit id="persona">
             <PersonaDemo />
           </Exhibit>
@@ -27,6 +28,7 @@ export default function Home() {
           <Exhibit id="expenses">
             <ExpensesDemo />
           </Exhibit>
+          </div>
         </main>
         <Footer />
       </div>

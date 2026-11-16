@@ -5,8 +5,9 @@ import { FormEvent, useEffect, useState } from "react";
 import { ApiError, apiFetch, type BillingStatus } from "@/lib/billing";
 import { useLocale } from "@/components/GalleryShell";
 import { PricingOAuth } from "@/components/PricingOAuth";
+import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import { clearAccessToken, readAccessToken, writeAccessToken } from "@/lib/session";
-import { PUBLIC_API_BASE } from "@/lib/site";
+import { PUBLIC_API_BASE, PUBLIC_CHECKOUT } from "@/lib/site";
 
 const PLANS = [
   { id: "38", price: "38", allowance: "1x", characters: "one" as const },
@@ -29,6 +30,7 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    if (!PUBLIC_CHECKOUT) return;
     const saved = readAccessToken();
     queueMicrotask(() => {
       setToken(saved);
@@ -37,7 +39,7 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (!hydrated || !token) return;
+    if (!PUBLIC_CHECKOUT || !hydrated || !token) return;
     let stop = false;
     async function load(attempt: number) {
       try {
@@ -191,9 +193,14 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
 
   const owner = status?.plan_tier === "owner";
   const pending =
+    PUBLIC_CHECKOUT &&
     confirm &&
     Boolean(token) &&
     (status === null || (status.plan_tier === "free" && !status.stripe_active));
+
+  if (!PUBLIC_CHECKOUT) {
+    return <PublicPlans />;
+  }
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-8">
@@ -333,6 +340,48 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+function PublicPlans() {
+  const { t } = useLocale();
+  const names = {
+    "38": t.pricing.planPlus,
+    "48": t.pricing.planPro,
+    "68": t.pricing.planUltra,
+  } as const;
+
+  return (
+    <div className="mx-auto flex max-w-5xl flex-col gap-8">
+      <div>
+        <p className="font-mono text-[11px] tracking-[0.28em] text-muted uppercase">{t.pricing.kicker}</p>
+        <h1 className="mt-4 text-4xl font-medium tracking-tight">{t.pricing.title}</h1>
+        <p className="mt-4 max-w-xl text-on-surface/80">{t.pricing.lede}</p>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3">
+        {PLANS.map((plan) => {
+          const characters =
+            plan.characters === "one"
+              ? t.pricing.charactersOne
+              : plan.characters === "three"
+                ? t.pricing.charactersThree
+                : t.pricing.charactersUnlimited;
+          return (
+            <article key={plan.id} className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-container-high p-6">
+              <h2 className="text-2xl font-medium">{names[plan.id as "38" | "48" | "68"]}</h2>
+              <p className="text-on-surface/80">{t.pricing.perMonth.replace("{price}", plan.price)}</p>
+              <p className="text-sm text-(--demo-secondary)">{t.pricing.firstMonth}</p>
+              <ul className="space-y-2 text-sm text-on-surface/85">
+                <li>{t.pricing.allowance.replace("{allowance}", plan.allowance)}</li>
+                <li>{characters}</li>
+                {plan.id === "68" ? <li>{t.pricing.extraArt}</li> : null}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+      <EarlyAccessForm source="pricing" />
     </div>
   );
 }

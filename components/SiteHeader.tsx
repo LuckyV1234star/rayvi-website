@@ -6,10 +6,7 @@ import { useLocale } from "@/components/GalleryShell";
 export function SiteHeader() {
   const { locale, setLocale, t } = useLocale();
   const links = [
-    { href: "/#persona", label: t.nav.persona },
-    { href: "/#chat", label: t.nav.chat },
-    { href: "/#calendar", label: t.nav.calendar },
-    { href: "/#expenses", label: t.nav.expenses },
+    { href: "/#features", label: t.nav.features },
     { href: "/pricing", label: t.nav.pricing },
   ];
 

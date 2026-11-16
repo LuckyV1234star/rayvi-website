@@ -18,8 +18,6 @@ export function PersonaDemo() {
   const { locale, t } = useLocale();
   const [name, setName] = useState("Rayvi");
   const [slotKey, setSlotKey] = useState("avatar:avatar");
-  const bundled = characterPacks.find((pack) => pack.id === characterId)?.bundled ?? true;
-  const filled = bundled ? 16 : 0;
   const track = locale === "zh-Hant" ? "tracking-normal" : "tracking-[2px]";
   const portrait = portraitSrc(characterId);
 
@@ -101,14 +99,10 @@ export function PersonaDemo() {
 
           <div className="mt-5 flex items-center gap-3">
             <p className={`font-mono text-[11px] ${track}`}>{t.persona.artSlots}</p>
-            <p className="ml-auto font-mono text-[10px] text-muted">
-              {fill(t.persona.slotsUploaded, { count: filled })}
-            </p>
           </div>
 
           <SlotGroup
             label={t.persona.groups.profile}
-            meta={fill(t.persona.groupSet, { count: bundled ? 1 : 0, total: 1 })}
             track={locale === "zh-Hant" ? "tracking-normal" : "tracking-[1.4px]"}
           >
             <SlotTile
@@ -122,7 +116,6 @@ export function PersonaDemo() {
 
           <SlotGroup
             label={t.persona.groups.moods}
-            meta={`3:4 · ${fill(t.persona.groupSet, { count: bundled ? moodNames.length : 0, total: moodNames.length })}`}
             track={locale === "zh-Hant" ? "tracking-normal" : "tracking-[1.4px]"}
           >
             {moodNames.map((mood) => (
@@ -139,7 +132,6 @@ export function PersonaDemo() {
 
           <SlotGroup
             label={t.persona.groups.emotes}
-            meta={fill(t.persona.groupSet, { count: bundled ? emoteNames.length : 0, total: emoteNames.length })}
             track={locale === "zh-Hant" ? "tracking-normal" : "tracking-[1.4px]"}
           >
             {emoteNames.map((emote) => (
@@ -160,18 +152,12 @@ export function PersonaDemo() {
   );
 }
 
-function fill(template: string, values: Record<string, number>) {
-  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
-}
-
 function SlotGroup({
   label,
-  meta,
   track,
   children,
 }: {
   label: string;
-  meta: string;
   track: string;
   children: ReactNode;
 }) {
@@ -179,7 +165,6 @@ function SlotGroup({
     <div className="mt-3.5">
       <div className="flex items-center gap-3">
         <p className={`font-mono text-[10px] ${track}`}>{label}</p>
-        <p className="ml-auto font-mono text-[10px] text-muted">{meta}</p>
       </div>
       <div className="mt-2 flex flex-wrap gap-x-2 gap-y-2.5">{children}</div>
     </div>
