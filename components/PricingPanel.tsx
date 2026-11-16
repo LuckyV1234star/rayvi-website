@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { ApiError, apiFetch, type BillingStatus } from "@/lib/billing";
 import { useLocale } from "@/components/GalleryShell";
@@ -346,6 +347,11 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
 
 function PublicPlans() {
   const { t } = useLocale();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (readAccessToken()) router.replace("/account/billing");
+  }, [router]);
   const names = {
     "38": t.pricing.planPlus,
     "48": t.pricing.planPro,

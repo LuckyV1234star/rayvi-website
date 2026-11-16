@@ -1,13 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { useSyncExternalStore } from "react";
 import { useLocale } from "@/components/GalleryShell";
+import { readAccessToken, subscribeSession } from "@/lib/session";
 
 export function SiteHeader() {
   const { locale, setLocale, t } = useLocale();
+  const token = useSyncExternalStore(subscribeSession, readAccessToken, () => "");
   const links = [
     { href: "/#features", label: t.nav.features },
     { href: "/pricing", label: t.nav.pricing },
+    token
+      ? { href: "/account", label: t.nav.account }
+      : { href: "/login", label: t.nav.login },
   ];
 
   return (
