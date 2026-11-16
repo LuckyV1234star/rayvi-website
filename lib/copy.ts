@@ -212,7 +212,7 @@ const en = {
   pricing: {
     kicker: "Monthly plans",
     title: "Choose a plan",
-    lede: "Pay on the website. The first month is 30% off. Stripe calculates the charge.",
+    lede: "Pay on the website. The first month is 30% off.",
     perMonth: "HK${price} / month",
     firstMonth: "First month 30% off",
     allowance: "{allowance} weekly chat allowance",
@@ -237,6 +237,11 @@ const en = {
     configured: "Billing is not available right now.",
     unverified: "Enter the 6-digit code from your email.",
     authError: "That did not work. Try again.",
+    continueGoogle: "Continue with Google",
+    continueApple: "Continue with Apple",
+    googleUnavailable: "Google sign-in is not available.",
+    appleUnavailable: "Apple sign-in is not available.",
+    oauthFailed: "Sign-in failed. Try again.",
     back: "Back to pricing",
   },
 };
@@ -450,7 +455,7 @@ const zhHant = {
   pricing: {
     kicker: "月費方案",
     title: "選擇方案",
-    lede: "在網站完成付款。首月可享 30% 折扣，實際金額由 Stripe 計算。",
+    lede: "在網站完成付款。首月可享 30% 折扣。",
     perMonth: "每月 HK${price}",
     firstMonth: "首月可享 30% 折扣",
     allowance: "每週聊天額度 {allowance}",
@@ -475,6 +480,11 @@ const zhHant = {
     configured: "帳單功能暫時未能使用。",
     unverified: "請輸入電郵中的 6 位數驗證碼。",
     authError: "未能完成，請再試一次。",
+    continueGoogle: "使用 Google 繼續",
+    continueApple: "使用 Apple 繼續",
+    googleUnavailable: "無法使用 Google 登入。",
+    appleUnavailable: "無法使用 Apple 登入。",
+    oauthFailed: "登入失敗，請再試一次。",
     back: "返回方案",
   },
 } satisfies typeof en;

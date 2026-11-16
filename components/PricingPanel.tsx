@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { ApiError, apiFetch, type BillingStatus } from "@/lib/billing";
 import { useLocale } from "@/components/GalleryShell";
+import { PricingOAuth } from "@/components/PricingOAuth";
 import { clearAccessToken, readAccessToken, writeAccessToken } from "@/lib/session";
 import { PUBLIC_API_BASE } from "@/lib/site";
 
@@ -241,6 +242,7 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
               {t.pricing.register}
             </button>
           </div>
+          {mode !== "verify" ? <PricingOAuth onSuccess={remember} /> : null}
           <label className="block text-sm">
             {t.pricing.email}
             <input
