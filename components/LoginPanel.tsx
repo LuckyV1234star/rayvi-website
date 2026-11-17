@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "@/components/GalleryShell";
 import { PricingOAuth } from "@/components/PricingOAuth";
 import { ApiError, apiFetch } from "@/lib/billing";
+import { pathAfterLogin } from "@/lib/login-next";
 import { readAccessToken, writeAccessToken } from "@/lib/session";
 
 type Mode = "login" | "register" | "verify";
@@ -19,13 +20,18 @@ export function LoginPanel() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
+  function destination() {
+    if (typeof window === "undefined") return "/account";
+    return pathAfterLogin(new URLSearchParams(window.location.search).get("next"));
+  }
+
   useEffect(() => {
-    if (readAccessToken()) router.replace("/account");
+    if (readAccessToken()) router.replace(destination());
   }, [router]);
 
   function signedIn(accessToken: string) {
     writeAccessToken(accessToken);
-    router.replace("/account");
+    router.replace(destination());
   }
 
   async function onAuth(event: FormEvent) {

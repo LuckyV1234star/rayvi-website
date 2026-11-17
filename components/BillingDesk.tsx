@@ -10,6 +10,7 @@ import {
   type InvoiceRow,
   type PaymentCard,
 } from "@/lib/billing";
+import { LOGIN_FOR_BILLING } from "@/lib/login-next";
 import { readAccessToken } from "@/lib/session";
 
 const RANKS: Record<string, number> = { "38": 1, "48": 2, "68": 3 };
@@ -36,7 +37,7 @@ export function BillingDesk() {
   const load = useCallback(async () => {
     const token = readAccessToken();
     if (!token) {
-      router.replace("/login");
+      router.replace(LOGIN_FOR_BILLING);
       return;
     }
     const [nextStatus, nextCard, nextInvoices] = await Promise.all([
@@ -52,7 +53,7 @@ export function BillingDesk() {
   useEffect(() => {
     const token = readAccessToken();
     if (!token) {
-      router.replace("/login");
+      router.replace(LOGIN_FOR_BILLING);
       return;
     }
     let cancel = false;
@@ -106,7 +107,7 @@ export function BillingDesk() {
   async function run(path: string, body?: unknown) {
     const token = readAccessToken();
     if (!token) {
-      router.replace("/login");
+      router.replace(LOGIN_FOR_BILLING);
       return;
     }
     setBusy(true);
