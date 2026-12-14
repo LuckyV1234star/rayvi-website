@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/Footer";
 import { GalleryShell } from "@/components/GalleryShell";
 import { LoginPanel } from "@/components/LoginPanel";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFrame } from "@/components/SiteFrame";
 
 export const metadata: Metadata = {
   title: "Log in — Rayvi",
@@ -12,11 +11,11 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <GalleryShell>
-      <SiteHeader />
-      <main id="content" className="px-5 py-16">
-        <LoginPanel />
-      </main>
-      <Footer />
+      <SiteFrame homeward>
+        <main id="content" className="wrap pricing">
+          <LoginPanel />
+        </main>
+      </SiteFrame>
     </GalleryShell>
   );
 }

@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, type ReactNode } from "react";
-import { Footer } from "@/components/Footer";
 import { GalleryShell, useLocale } from "@/components/GalleryShell";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFrame } from "@/components/SiteFrame";
 import { legalCopy, type LegalPageId } from "@/lib/legal";
 
-const linkClass = "underline decoration-(--demo-accent)/70 underline-offset-4";
 const tokens = ["support@rayvi.net", "https://rayvi.net", "Privacy Policy", "私隱政策", "rayvi.net"];
 
 function RichText({ text }: { text: string }) {
@@ -35,19 +33,19 @@ function RichText({ text }: { text: string }) {
     }
     if (found === "support@rayvi.net") {
       nodes.push(
-        <a key={index} href="mailto:support@rayvi.net" className={linkClass}>
+        <a key={index} href="mailto:support@rayvi.net">
           {found}
         </a>,
       );
     } else if (found === "https://rayvi.net" || found === "rayvi.net") {
       nodes.push(
-        <a key={index} href="https://rayvi.net" className={linkClass}>
+        <a key={index} href="https://rayvi.net">
           {found}
         </a>,
       );
     } else {
       nodes.push(
-        <Link key={index} href="/privacy" className={linkClass}>
+        <Link key={index} href="/privacy">
           {found}
         </Link>,
       );
@@ -68,28 +66,24 @@ function LegalFrame({ page }: { page: LegalPageId }) {
   }, [documentCopy.title]);
 
   return (
-    <div id="top">
-      <SiteHeader />
-      <main id="content" className="px-5 py-12 md:py-16">
-        <article className="mx-auto max-w-3xl">
-          <p className="text-sm text-muted">{documentCopy.effective}</p>
-          <h1 className="mt-3 text-3xl font-medium tracking-tight md:text-4xl">{documentCopy.title}</h1>
-          <div className="mt-8 space-y-5 text-base leading-relaxed text-on-surface/85">
-            <p>
-              <RichText text={documentCopy.intro} />
-            </p>
-            <ol className="list-decimal space-y-5 pl-6">
-              {documentCopy.sections.map((section) => (
-                <li key={section.slice(0, 32)}>
-                  <RichText text={section} />
-                </li>
-              ))}
-            </ol>
-          </div>
+    <SiteFrame>
+      <main id="content" className="wrap legal">
+        <article>
+          <p className="effective">{documentCopy.effective}</p>
+          <h1>{documentCopy.title}</h1>
+          <p>
+            <RichText text={documentCopy.intro} />
+          </p>
+          <ol>
+            {documentCopy.sections.map((section) => (
+              <li key={section.slice(0, 32)}>
+                <RichText text={section} />
+              </li>
+            ))}
+          </ol>
         </article>
       </main>
-      <Footer />
-    </div>
+    </SiteFrame>
   );
 }
 

@@ -1,35 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-});
+import "./site.css";
+import "./show.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rayvi.net"),
-  title: "Rayvi — your custom personal secretary",
+  title: "Rayvi — your personal AI assistant",
   description:
-    "A secretary you design — calendar and expenses.",
+    "Log expenses and set reminders in chat. Review schedule changes before they happen.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#131315",
+  themeColor: "#101118",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${jetbrains.variable} h-full scroll-smooth antialiased`}
-    >
-      <body className="min-h-full bg-bg text-on-surface">{children}</body>
+    <html lang="en" className="h-full scroll-smooth">
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

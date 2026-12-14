@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/Footer";
 import { GalleryShell } from "@/components/GalleryShell";
 import { PricingPanel } from "@/components/PricingPanel";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFrame } from "@/components/SiteFrame";
 
 export const metadata: Metadata = {
-  title: "Pricing — Rayvi",
-  description: "Monthly Rayvi plans. The first month is 30% off.",
+  title: "Plans — Rayvi",
+  description: "Save 30% on the first month. Regular monthly rates apply after that.",
 };
 
 export default function PricingPage() {
   return (
     <GalleryShell>
-      <SiteHeader />
-      <main id="content" className="px-5 py-16">
-        <PricingPanel />
-      </main>
-      <Footer />
+      <SiteFrame>
+        <main id="content" className="wrap pricing">
+          <PricingPanel />
+        </main>
+      </SiteFrame>
     </GalleryShell>
   );
 }

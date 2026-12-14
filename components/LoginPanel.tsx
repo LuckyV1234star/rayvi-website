@@ -89,22 +89,22 @@ export function LoginPanel() {
     }
   }
 
+  const heading = mode === "verify" ? t.pricing.verify : mode === "register" ? t.pricing.register : t.nav.login;
+
   return (
-    <div className="mx-auto flex max-w-md flex-col gap-6">
-      <div>
-        <h1 className="text-4xl font-medium tracking-tight">{t.nav.login}</h1>
-      </div>
-      <div className="flex gap-4 text-sm">
-        <button type="button" className="min-h-11 underline" onClick={() => setMode("login")}>
-          {t.pricing.login}
-        </button>
-        <button type="button" className="min-h-11 underline" onClick={() => setMode("register")}>
-          {t.pricing.register}
-        </button>
-      </div>
-      {mode !== "verify" ? <PricingOAuth onSuccess={signedIn} /> : null}
-      <form className="flex flex-col gap-3" onSubmit={(event) => void onAuth(event)}>
-        <label className="text-sm">
+    <>
+      <h1>{heading}</h1>
+      <form className="auth" onSubmit={(event) => void onAuth(event)}>
+        <div className="modes">
+          <button type="button" aria-pressed={mode === "login"} onClick={() => setMode("login")}>
+            {t.pricing.login}
+          </button>
+          <button type="button" aria-pressed={mode === "register"} onClick={() => setMode("register")}>
+            {t.pricing.register}
+          </button>
+        </div>
+        {mode !== "verify" ? <PricingOAuth onSuccess={signedIn} /> : null}
+        <label>
           {t.pricing.email}
           <input
             type="email"
@@ -112,11 +112,10 @@ export function LoginPanel() {
             value={email}
             autoComplete="email"
             onChange={(event) => setEmail(event.target.value)}
-            className="mt-1 w-full rounded-2xl border border-white/15 bg-transparent px-4 py-3"
           />
         </label>
         {mode !== "verify" ? (
-          <label className="text-sm">
+          <label>
             {t.pricing.password}
             <input
               type="password"
@@ -125,35 +124,28 @@ export function LoginPanel() {
               value={password}
               autoComplete={mode === "register" ? "new-password" : "current-password"}
               onChange={(event) => setPassword(event.target.value)}
-              className="mt-1 w-full rounded-2xl border border-white/15 bg-transparent px-4 py-3"
             />
           </label>
         ) : (
-          <label className="text-sm">
+          <label>
             {t.pricing.code}
-            <input
-              inputMode="numeric"
-              required
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-              className="mt-1 w-full rounded-2xl border border-white/15 bg-transparent px-4 py-3"
-            />
+            <input inputMode="numeric" required value={code} onChange={(event) => setCode(event.target.value)} />
           </label>
         )}
-        <button
-          type="submit"
-          disabled={busy}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-(--demo-accent) px-5 text-sm font-semibold text-(--demo-on) disabled:opacity-40"
-        >
+        <button className="fill" type="submit" disabled={busy}>
           {mode === "verify" ? t.pricing.verify : mode === "register" ? t.pricing.register : t.pricing.login}
         </button>
         {mode === "verify" ? (
-          <button type="button" className="min-h-11 text-sm underline" onClick={() => void resend()}>
+          <button className="quiet" type="button" onClick={() => void resend()}>
             {t.pricing.resend}
           </button>
         ) : null}
-        {notice ? <p className="text-sm text-(--demo-secondary)">{notice}</p> : null}
+        {notice ? (
+          <p className="feedback" role="status">
+            {notice}
+          </p>
+        ) : null}
       </form>
-    </div>
+    </>
   );
 }

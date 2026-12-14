@@ -221,27 +221,20 @@ export function PricingOAuth({ onSuccess }: { onSuccess: (accessToken: string) =
   const appleBlocked = Boolean(APPLE_CLIENT_ID) && !appleHttps;
 
   return (
-    <div className="space-y-2">
+    <div className="oauth">
       {GOOGLE_CLIENT_ID ? (
-        <div className="relative min-h-11 overflow-hidden rounded-full border border-white/15">
-          <div className="pointer-events-none flex min-h-11 items-center justify-center px-4 text-sm">
-            {t.pricing.continueGoogle}
-          </div>
-          <div ref={googleHost} className="absolute inset-0 opacity-[0.02]" />
+        <div className="google">
+          <div className="label">{t.pricing.continueGoogle}</div>
+          <div ref={googleHost} className="host" />
         </div>
       ) : null}
       {APPLE_CLIENT_ID ? (
-        <button
-          type="button"
-          disabled={busy || appleBlocked}
-          onClick={() => void continueApple()}
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 px-4 text-sm disabled:opacity-40"
-        >
+        <button type="button" disabled={busy || appleBlocked} onClick={() => void continueApple()}>
           {t.pricing.continueApple}
         </button>
       ) : null}
-      {appleBlocked ? <p className="text-sm text-(--demo-secondary)">{t.pricing.appleUnavailable}</p> : null}
-      {notice ? <p className="text-sm text-(--demo-secondary)">{notice}</p> : null}
+      {appleBlocked ? <p className="feedback">{t.pricing.appleUnavailable}</p> : null}
+      {notice ? <p className="feedback">{notice}</p> : null}
     </div>
   );
 }

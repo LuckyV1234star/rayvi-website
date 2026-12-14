@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { AccountPanel } from "@/components/AccountPanel";
-import { Footer } from "@/components/Footer";
 import { GalleryShell } from "@/components/GalleryShell";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFrame } from "@/components/SiteFrame";
 
 export const metadata: Metadata = {
   title: "Account — Rayvi",
@@ -12,11 +11,9 @@ export const metadata: Metadata = {
 export default function AccountPage() {
   return (
     <GalleryShell>
-      <SiteHeader />
-      <main id="content" className="px-5 py-16">
+      <SiteFrame homeward>
         <AccountPanel />
-      </main>
-      <Footer />
+      </SiteFrame>
     </GalleryShell>
   );
 }

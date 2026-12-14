@@ -5,16 +5,11 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { ApiError, apiFetch, type BillingStatus } from "@/lib/billing";
 import { useLocale } from "@/components/GalleryShell";
+import { PlanCards } from "@/components/PlanCards";
 import { PricingOAuth } from "@/components/PricingOAuth";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import { clearAccessToken, readAccessToken, writeAccessToken } from "@/lib/session";
 import { PUBLIC_API_BASE, PUBLIC_CHECKOUT } from "@/lib/site";
-
-const PLANS = [
-  { id: "38", price: "38", allowance: "1x", characters: "one" as const },
-  { id: "48", price: "48", allowance: "2x", characters: "three" as const },
-  { id: "68", price: "68", allowance: "4x", characters: "unlimited" as const },
-];
 
 type Mode = "login" | "register" | "verify";
 
@@ -204,18 +199,14 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
   }
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-8">
-      <div>
-        <p className="font-mono text-[11px] tracking-[0.28em] text-muted uppercase">{t.pricing.kicker}</p>
-        <h1 className="mt-4 text-4xl font-medium tracking-tight">{t.pricing.title}</h1>
-        <p className="mt-4 max-w-xl text-on-surface/80">{t.pricing.lede}</p>
-      </div>
-
-      {pending ? <p className="text-sm text-(--demo-secondary)">{t.pricing.pending}</p> : null}
-      {notice ? <p className="text-sm text-(--demo-secondary)">{notice}</p> : null}
-
+    <>
+      <p className="eyebrow">{t.pricing.kicker}</p>
+      <h1>{t.pricing.title}</h1>
+      <p className="sub">{t.pricing.lede}</p>
+      {pending ? <p className="note">{t.pricing.pending}</p> : null}
+      {notice ? <p className="note">{notice}</p> : null}
       {status ? (
-        <div className="flex flex-wrap items-center gap-4 text-sm">
+        <div className="modes">
           <p>
             {t.pricing.current}: {status.plan_tier}
             {status.trial_active && status.trial_ends_at
@@ -223,46 +214,35 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
               : ""}
           </p>
           {status.can_manage ? (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void manage()}
-              className="inline-flex min-h-11 items-center rounded-full bg-(--demo-accent) px-4 font-medium text-(--demo-on) disabled:opacity-40"
-            >
+            <button type="button" className="fill" disabled={busy} onClick={() => void manage()}>
               {t.pricing.manage}
             </button>
           ) : null}
-          <button type="button" onClick={() => void logout()} className="min-h-11 text-muted underline">
+          <button type="button" className="quiet" onClick={() => void logout()}>
             {t.pricing.logout}
           </button>
         </div>
       ) : token ? (
-        <button type="button" onClick={() => void logout()} className="min-h-11 self-start text-muted underline">
+        <button type="button" className="quiet" onClick={() => void logout()}>
           {t.pricing.logout}
         </button>
       ) : (
-        <form onSubmit={(event) => void onAuth(event)} className="max-w-md space-y-3">
-          <div className="flex gap-3 text-sm">
-            <button type="button" className="min-h-11 underline" onClick={() => setMode("login")}>
+        <form className="auth" onSubmit={(event) => void onAuth(event)}>
+          <div className="modes">
+            <button type="button" aria-pressed={mode === "login"} onClick={() => setMode("login")}>
               {t.pricing.login}
             </button>
-            <button type="button" className="min-h-11 underline" onClick={() => setMode("register")}>
+            <button type="button" aria-pressed={mode === "register"} onClick={() => setMode("register")}>
               {t.pricing.register}
             </button>
           </div>
           {mode !== "verify" ? <PricingOAuth onSuccess={remember} /> : null}
-          <label className="block text-sm">
+          <label>
             {t.pricing.email}
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-white/15 bg-container px-3 py-3"
-            />
+            <input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
           </label>
           {mode !== "verify" ? (
-            <label className="block text-sm">
+            <label>
               {t.pricing.password}
               <input
                 type="password"
@@ -270,78 +250,32 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
                 minLength={8}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="mt-1 w-full rounded-xl border border-white/15 bg-container px-3 py-3"
               />
             </label>
           ) : (
-            <label className="block text-sm">
+            <label>
               {t.pricing.code}
-              <input
-                inputMode="numeric"
-                required
-                value={code}
-                onChange={(event) => setCode(event.target.value)}
-                className="mt-1 w-full rounded-xl border border-white/15 bg-container px-3 py-3"
-              />
+              <input inputMode="numeric" required value={code} onChange={(event) => setCode(event.target.value)} />
             </label>
           )}
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="submit"
-              disabled={busy}
-              className="inline-flex min-h-11 items-center rounded-full bg-(--demo-accent) px-4 font-medium text-(--demo-on)"
-            >
-              {mode === "verify" ? t.pricing.verify : mode === "register" ? t.pricing.register : t.pricing.login}
+          <button className="fill" type="submit" disabled={busy}>
+            {mode === "verify" ? t.pricing.verify : mode === "register" ? t.pricing.register : t.pricing.login}
+          </button>
+          {mode === "verify" ? (
+            <button type="button" className="quiet" disabled={busy} onClick={() => void resend()}>
+              {t.pricing.resend}
             </button>
-            {mode === "verify" ? (
-              <button type="button" disabled={busy} onClick={() => void resend()} className="min-h-11 underline">
-                {t.pricing.resend}
-              </button>
-            ) : null}
-          </div>
+          ) : null}
         </form>
       )}
-
-      {owner ? <p className="text-sm text-on-surface/80">{t.pricing.ownerNote}</p> : null}
-      {confirm ? (
-        <Link href="/pricing" className="text-sm underline">
-          {t.pricing.back}
-        </Link>
-      ) : null}
-
-      <div className="grid gap-4 md:grid-cols-3">
-        {PLANS.map((plan) => {
-          const characters =
-            plan.characters === "one"
-              ? t.pricing.charactersOne
-              : plan.characters === "three"
-                ? t.pricing.charactersThree
-                : t.pricing.charactersUnlimited;
-          const current = status?.plan_tier === plan.id;
-          return (
-            <article key={plan.id} className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-container-high p-6">
-              <h2 className="text-2xl font-medium">{t.pricing.perMonth.replace("{price}", plan.price)}</h2>
-              <p className="text-sm text-(--demo-secondary)">{t.pricing.firstMonth}</p>
-              <ul className="space-y-2 text-sm text-on-surface/85">
-                <li>{t.pricing.allowance.replace("{allowance}", plan.allowance)}</li>
-                <li>{characters}</li>
-                {plan.id === "68" ? <li>{t.pricing.extraArt}</li> : null}
-              </ul>
-              {status?.can_subscribe ? (
-                <button
-                  type="button"
-                  disabled={busy || current}
-                  onClick={() => void subscribe(plan.id)}
-                  className="mt-auto inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-4 disabled:opacity-40"
-                >
-                  {current ? t.pricing.current : t.pricing.subscribe}
-                </button>
-              ) : null}
-            </article>
-          );
-        })}
-      </div>
-    </div>
+      {owner ? <p className="note">{t.pricing.ownerNote}</p> : null}
+      {confirm ? <Link href="/pricing">{t.pricing.back}</Link> : null}
+      <PlanCards
+        busy={busy}
+        current={status?.plan_tier}
+        onSubscribe={status?.can_subscribe ? (plan) => void subscribe(plan) : undefined}
+      />
+    </>
   );
 }
 
@@ -352,42 +286,17 @@ function PublicPlans() {
   useEffect(() => {
     if (readAccessToken()) router.replace("/account/billing");
   }, [router]);
-  const names = {
-    "38": t.pricing.planPlus,
-    "48": t.pricing.planPro,
-    "68": t.pricing.planUltra,
-  } as const;
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-8">
-      <div>
-        <p className="font-mono text-[11px] tracking-[0.28em] text-muted uppercase">{t.pricing.kicker}</p>
-        <h1 className="mt-4 text-4xl font-medium tracking-tight">{t.pricing.title}</h1>
-        <p className="mt-4 max-w-xl text-on-surface/80">{t.pricing.lede}</p>
+    <>
+      <p className="eyebrow">{t.pricing.kicker}</p>
+      <h1>{t.pricing.title}</h1>
+      <p className="sub">{t.pricing.lede}</p>
+      <PlanCards />
+      <div className="signup">
+        <h2>{t.pricing.notify}</h2>
+        <EarlyAccessForm source="pricing" />
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
-        {PLANS.map((plan) => {
-          const characters =
-            plan.characters === "one"
-              ? t.pricing.charactersOne
-              : plan.characters === "three"
-                ? t.pricing.charactersThree
-                : t.pricing.charactersUnlimited;
-          return (
-            <article key={plan.id} className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-container-high p-6">
-              <h2 className="text-2xl font-medium">{names[plan.id as "38" | "48" | "68"]}</h2>
-              <p className="text-on-surface/80">{t.pricing.perMonth.replace("{price}", plan.price)}</p>
-              <p className="text-sm text-(--demo-secondary)">{t.pricing.firstMonth}</p>
-              <ul className="space-y-2 text-sm text-on-surface/85">
-                <li>{t.pricing.allowance.replace("{allowance}", plan.allowance)}</li>
-                <li>{characters}</li>
-                {plan.id === "68" ? <li>{t.pricing.extraArt}</li> : null}
-              </ul>
-            </article>
-          );
-        })}
-      </div>
-      <EarlyAccessForm source="pricing" />
-    </div>
+    </>
   );
 }

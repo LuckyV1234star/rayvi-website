@@ -1,21 +1,21 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
+import { AccountShell } from "@/components/AccountShell";
 import { useLocale } from "@/components/GalleryShell";
 import { apiFetch, type AccountProfile } from "@/lib/billing";
 import { PUBLIC_API_BASE } from "@/lib/site";
-import { clearAccessToken, readAccessToken } from "@/lib/session";
+import { clearAccessToken, readAccessToken, subscribeSession } from "@/lib/session";
 
 export function AccountPanel() {
   const { t } = useLocale();
   const router = useRouter();
   const [profile, setProfile] = useState<AccountProfile | null>(null);
   const [notice, setNotice] = useState("");
+  const token = useSyncExternalStore(subscribeSession, readAccessToken, () => "");
 
   useEffect(() => {
-    const token = readAccessToken();
     if (!token) {
       router.replace("/login");
       return;
@@ -31,7 +31,7 @@ export function AccountPanel() {
     return () => {
       cancel = true;
     };
-  }, [router, t.account.failed]);
+  }, [router, t.account.failed, token]);
 
   async function logout() {
     const token = readAccessToken();
@@ -56,29 +56,28 @@ export function AccountPanel() {
     return method;
   });
 
+  if (!token) return null;
+
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-6">
-      <h1 className="text-4xl font-medium tracking-tight">{t.account.title}</h1>
+    <AccountShell section="profile">
+      <h1>{t.account.profile}</h1>
       {profile ? (
-        <>
-          <p>
-            <span className="text-muted">{t.account.email}</span>
-            <span className="mt-1 block">{profile.email || "—"}</span>
-          </p>
-          <p>
-            <span className="text-muted">{t.account.methods}</span>
-            <span className="mt-1 block">{methods.join(" · ") || "—"}</span>
-          </p>
-          <Link href="/account/billing" className="inline-flex min-h-11 items-center underline">
-            {t.account.openBilling}
-          </Link>
-        </>
+        <div className="sheet">
+          <div className="row">
+            <span>{t.account.email}</span>
+            <b>{profile.email || "—"}</b>
+          </div>
+          <div className="row">
+            <span>{t.account.methods}</span>
+            <b>{methods.join(" · ") || "—"}</b>
+          </div>
+        </div>
       ) : (
-        <p className="text-muted">{notice || t.account.loading}</p>
+        <p className="sub">{notice || t.account.loading}</p>
       )}
-      <button type="button" className="min-h-11 self-start text-sm underline" onClick={() => void logout()}>
+      <button className="quiet" type="button" onClick={() => void logout()}>
         {t.account.logout}
       </button>
-    </div>
+    </AccountShell>
   );
 }

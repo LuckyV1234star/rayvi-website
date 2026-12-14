@@ -3,21 +3,21 @@
 @custom-variant rayvi (@media (width >= 900px));
 
 :root {
-  --bg: #131315;
-  --surface: #131315;
-  --primary: #b5c4ff;
-  --on-primary: #1d2d5f;
+  --bg: #101118;
+  --surface: #171821;
+  --primary: #b9bcff;
+  --on-primary: #191a38;
   --primary-container: #7f8ec7;
-  --secondary: #e9c349;
-  --on-surface: #e5e1e4;
-  --muted: #d4d5de;
-  --container: #0e0e10;
-  --container-mid: #1b1b1d;
-  --container-high: #201f21;
-  --hairline: rgba(229, 225, 228, 0.12);
-  --demo-accent: #b5c4ff;
-  --demo-on: #1d2d5f;
-  --demo-secondary: #e9c349;
+  --secondary: #ffcf79;
+  --on-surface: #f7f7ff;
+  --muted: #b9bbd0;
+  --container: #171821;
+  --container-mid: #1d1f2b;
+  --container-high: #1d1f2b;
+  --hairline: #36384a;
+  --demo-accent: #b9bcff;
+  --demo-on: #191a38;
+  --demo-secondary: #ffcf79;
 }
 
 @theme inline {
@@ -32,8 +32,8 @@
   --color-container: var(--container);
   --color-container-mid: var(--container-mid);
   --color-container-high: var(--container-high);
-  --font-sans: var(--font-manrope), "PingFang TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: ui-monospace, monospace;
 }
 
 html {

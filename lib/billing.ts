@@ -39,6 +39,32 @@ export type AccountProfile = {
   sign_in_methods: string[];
 };
 
+export type UsageWeekly = {
+  used_tokens: number;
+  limit_tokens: number | null;
+  reset_at: string;
+  unlimited: boolean;
+};
+
+export type UsageSummary = {
+  weekly?: UsageWeekly | null;
+};
+
+export type CharacterList = {
+  characters: { kind: string }[];
+  max_custom_characters: number | null;
+};
+
+export type ApiKeyStatus = {
+  has_key: boolean;
+  created_at: string | null;
+};
+
+export type ApiKeyIssued = {
+  api_key: string;
+  created_at: string;
+};
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
