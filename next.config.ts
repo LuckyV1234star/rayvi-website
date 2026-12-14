@@ -4,6 +4,9 @@ import path from "node:path";
 const projectRoot = path.join(__dirname);
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   output: "standalone",
   outputFileTracingRoot: projectRoot,
   cacheComponents: true,
