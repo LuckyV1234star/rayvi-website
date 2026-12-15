@@ -20,7 +20,7 @@ import { formatLongDate, formatMonthDay } from "@/lib/format";
 import { LOGIN_FOR_BILLING } from "@/lib/login-next";
 import { readAccessToken, subscribeSession } from "@/lib/session";
 
-const RANKS: Record<string, number> = { "38": 1, "48": 2, "68": 3 };
+const RANKS: Record<string, number> = { "28": 1, "38": 2, "48": 3, "68": 4 };
 
 type Confirm =
   | { kind: "pick" }
@@ -100,6 +100,7 @@ export function BillingDesk() {
   }
 
   function planLabel(tier: string | null | undefined) {
+    if (tier === "28") return t.pricing.planBasic;
     if (tier === "38") return t.pricing.planPlus;
     if (tier === "48") return t.pricing.planPro;
     if (tier === "68") return t.pricing.planUltra;
@@ -145,7 +146,7 @@ export function BillingDesk() {
   }
 
   const tier = status?.plan_tier || "";
-  const paid = tier === "38" || tier === "48" || tier === "68";
+  const paid = tier === "28" || tier === "38" || tier === "48" || tier === "68";
   const provider = status?.provider || null;
   const appStore = Boolean(provider && provider !== "stripe" && paid);
   const pending = status?.pending_plan_tier || null;

@@ -187,6 +187,14 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
     }
   }
 
+  function planName(tier: string) {
+    if (tier === "28") return t.pricing.planBasic;
+    if (tier === "38") return t.pricing.planPlus;
+    if (tier === "48") return t.pricing.planPro;
+    if (tier === "68") return t.pricing.planUltra;
+    return tier;
+  }
+
   const owner = status?.plan_tier === "owner";
   const pending =
     PUBLIC_CHECKOUT &&
@@ -208,7 +216,7 @@ export function PricingPanel({ confirm = false }: { confirm?: boolean }) {
       {status ? (
         <div className="modes">
           <p>
-            {t.pricing.current}: {status.plan_tier}
+            {t.pricing.current}: {planName(status.plan_tier)}
             {status.trial_active && status.trial_ends_at
               ? ` · ${t.pricing.trialUntil.replace("{date}", status.trial_ends_at.slice(0, 10))}`
               : ""}

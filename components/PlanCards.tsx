@@ -5,9 +5,10 @@ import { useLocale } from "@/components/GalleryShell";
 import { firstMonthAmount } from "@/lib/format";
 
 export const PLANS = [
+  { id: "28", price: "28", characters: "one" },
   { id: "38", price: "38", allowance: "one", characters: "one" },
   { id: "48", price: "48", allowance: "two", characters: "three" },
-  { id: "68", price: "68", allowance: "four", characters: "unlimited" },
+  { id: "68", price: "68", allowance: "five", characters: "unlimited" },
 ] as const;
 
 export function PlanCards({
@@ -21,6 +22,7 @@ export function PlanCards({
 }) {
   const { t } = useLocale();
   const names = {
+    "28": t.pricing.planBasic,
     "38": t.pricing.planPlus,
     "48": t.pricing.planPro,
     "68": t.pricing.planUltra,
@@ -28,7 +30,7 @@ export function PlanCards({
   const allowance = {
     one: t.pricing.allowanceOne,
     two: t.pricing.allowanceTwo,
-    four: t.pricing.allowanceFour,
+    five: t.pricing.allowanceFive,
   };
   const characters = {
     one: t.pricing.charactersOne,
@@ -49,10 +51,12 @@ export function PlanCards({
             {t.pricing.firstMonthAmount.replace("{amount}", firstMonthAmount(plan.price))}
           </p>
           <ul>
-            <li>
-              <Icon name="check" />
-              <span>{allowance[plan.allowance]}</span>
-            </li>
+            {"allowance" in plan ? (
+              <li>
+                <Icon name="check" />
+                <span>{allowance[plan.allowance]}</span>
+              </li>
+            ) : null}
             <li>
               <Icon name="check" />
               <span>{characters[plan.characters]}</span>
